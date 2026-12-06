@@ -1,0 +1,58 @@
+# AIC380 Lab Assignment 3 - Configuration File
+# Water Quality Classification Project
+
+# Random seed for reproducibility
+seed: 42
+
+# Data paths and configuration
+data:
+  raw_path: "data/raw/water_quality.csv"
+  processed_path: "data/processed/"
+
+  # 14 chemical features (input)
+  features:
+    - pH
+    - EC
+    - CO3
+    - HCO3
+    - Cl
+    - SO4
+    - NO3
+    - TH
+    - Ca
+    - Mg
+    - Na
+    - K
+    - F
+    - TDS
+
+  # Target variable
+  target: "Water Quality Classification"
+
+# Data split configuration
+split:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  stratify: true  # Stratified split to maintain class proportions
+
+# Data cleaning thresholds
+cleaning:
+  pH_min: 0.0
+  pH_max: 14.0
+  TDS_min: 0.0
+  TDS_max: 50000.0
+  F_min: 0.0  # Fluoride cannot be negative
+
+# Training configuration
+training:
+  batch_size: 32
+  max_epochs: 100
+  learning_rate: 0.001
+  patience: 10  # Early stopping patience (epochs)
+
+# Output paths
+paths:
+  preprocessors: "saved_models/preprocessors/"
+  baselines: "saved_models/baselines/"
+  experiments: "experiments/"
