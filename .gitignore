@@ -1,0 +1,60 @@
+# Git and GitHub ignore patterns
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# PyCharm
+.idea/
+
+# VS Code
+.vscode/
+
+# Large data files (optional - uncomment if dataset is large)
+# data/raw/water_quality.csv
+
+# Model weights (optional - can use Git LFS instead)
+# saved_models/baselines/*.pt
+# saved_models/baselines/*.pth
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.bak
+/1-s2.0-S0301479724028895-main.pdf
+/1-s2.0-S221471442501325X-main.pdf
+/s11356-024-32415-w.pdf
+/s12665-025-12793-1.pdf
+/AIC380_Lab_Assignment_3_Statement.pdf
+/water_quality.csv
+deep-learning-for-groundwater-quality-assessment/

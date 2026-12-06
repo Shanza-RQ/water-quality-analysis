@@ -1,0 +1,24 @@
+# Core Deep Learning
+torch
+torchvision
+
+# TabNet
+pytorch-tabnet
+
+# Data Processing
+numpy
+pandas
+scikit-learn
+
+# Visualization
+matplotlib
+seaborn
+
+# Config Management
+pyyaml
+
+# Model Persistence
+joblib
+
+# Utilities
+tqdm
