@@ -1,17 +1,3 @@
-"""
-AIC380 Lab Assignment 3 - 5-minute live verification demo
-
-Run (repo root se):  python src/demo_reload.py [--sample N]
-
-Instructor ko ye 5 cheezein dikhani hain (assignment deliverable C):
-  1. Saved scaler reload hota hai
-  2. Split indices -> test set locked hai (train/val se overlap nahi)
-  3. Har baseline ka best checkpoint disk se cleanly reload hota hai (SHA-256 manifest se match)
-  4. Ek RAW test sample par inference: raw values -> scaler -> model -> prediction
-  5. Experiments table (saved metrics) display
-
-Dependency: src/baselines/registry.py ka load_model(name, checkpoint_path).
-"""
 
 import argparse
 import json
