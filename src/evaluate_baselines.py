@@ -1,20 +1,4 @@
-"""
-AIC380 Lab Assignment 3 - Evaluate all 4 saved baselines on the held-out TEST set
 
-Run (repo root se):  python src/evaluate_baselines.py
-
-Roman Urdu:
-  - Test set SIRF yahan ek baar use hota hai (model selection val set par hui thi).
-  - Models disk se reload hote hain (saved_models/baselines/) - training wale object nahi.
-  - Output:
-      experiments/lab3_baselines_table_rerun.csv      (comparison table)
-      experiments/test_results.json             (confusion matrices, per-class F1, ...)
-
-Dependency: Umme ka src/baselines/registry.py. Is file ko ye function chahiye:
-      load_model(name: str, checkpoint_path: str) -> model
-  jahan name in {"mlp", "residual_mlp", "cnn_1d", "tabnet"}, aur returned model ya to
-  torch nn.Module ho, ya .predict_proba(np.ndarray) wala object (TabNet).
-"""
 
 import json
 import sys
