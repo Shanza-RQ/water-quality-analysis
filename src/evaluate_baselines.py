@@ -7,7 +7,7 @@ Roman Urdu:
   - Test set SIRF yahan ek baar use hota hai (model selection val set par hui thi).
   - Models disk se reload hote hain (saved_models/baselines/) - training wale object nahi.
   - Output:
-      experiments/lab3_baselines_table.csv      (comparison table)
+      experiments/lab3_baselines_table_rerun.csv      (comparison table)
       experiments/test_results.json             (confusion matrices, per-class F1, ...)
 
 Dependency: Umme ka src/baselines/registry.py. Is file ko ye function chahiye:
@@ -108,12 +108,12 @@ def main():
               f"ROC-AUC={res['roc_auc_ovr']:.4f}  Latency={res['latency_ms']:.3f} ms")
 
     table = pd.DataFrame(rows, columns=TABLE_COLUMNS)
-    table.to_csv(exp_dir / "lab3_baselines_table.csv", index=False)
+    table.to_csv(exp_dir / "lab3_baselines_table_rerun.csv", index=False)
     with open(exp_dir / "test_results.json", "w") as f:
         json.dump(all_results, f, indent=2)
 
     print("\n" + table.to_string(index=False))
-    print(f"\n[SAVED] {exp_dir / 'lab3_baselines_table.csv'}")
+    print(f"\n[SAVED] {exp_dir / 'lab3_baselines_table_rerun.csv'}")
     print(f"[SAVED] {exp_dir / 'test_results.json'}")
 
 
