@@ -1,0 +1,6 @@
+class,train_count,train_pct,val_count,val_pct,test_count,test_pct
+Excellent,534,4.01,115,4.03,114,3.99
+Good,1142,8.58,245,8.59,244,8.55
+Poor,3721,27.95,797,27.94,798,27.96
+Unsuitable for Drinking,4622,34.72,990,34.7,991,34.72
+Very Poor yet Drinkable,3295,24.75,706,24.75,707,24.77

@@ -1,0 +1,21 @@
+class,precision,recall,f1,support,model
+Excellent,0.99107,0.97368,0.9823,114,MLP
+Good,0.97521,0.96721,0.97119,244,MLP
+Poor,0.98742,0.98371,0.98556,798,MLP
+Unsuitable for Drinking,0.99598,0.99899,0.99748,991,MLP
+Very Poor yet Drinkable,0.98453,0.9901,0.98731,707,MLP
+Excellent,0.94643,0.92982,0.93805,114,Residual MLP
+Good,0.89313,0.95902,0.9249,244,Residual MLP
+Poor,0.98933,0.92982,0.95866,798,Residual MLP
+Unsuitable for Drinking,0.99097,0.99697,0.99396,991,Residual MLP
+Very Poor yet Drinkable,0.94679,0.98161,0.96389,707,Residual MLP
+Excellent,0.85938,0.96491,0.90909,114,1D-CNN
+Good,0.86454,0.88934,0.87677,244,1D-CNN
+Poor,0.97193,0.91103,0.94049,798,1D-CNN
+Unsuitable for Drinking,0.92171,0.99798,0.95833,991,1D-CNN
+Very Poor yet Drinkable,0.93425,0.86421,0.89787,707,1D-CNN
+Excellent,1.0,0.35088,0.51948,114,TabNet
+Good,0.70866,0.7377,0.72289,244,TabNet
+Poor,0.91844,0.91729,0.91787,798,TabNet
+Unsuitable for Drinking,0.99886,0.88194,0.93676,991,TabNet
+Very Poor yet Drinkable,0.79505,0.99859,0.88527,707,TabNet
