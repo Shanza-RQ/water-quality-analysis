@@ -1,21 +1,4 @@
-"""
-AIC380 Lab Assignment 3 - Plots for the Technical Report
 
-Run (repo root se):  python src/visualize.py   (evaluate_baselines.py ke BAAD)
-
-Outputs (experiments/):
-  baseline_comparison.png                 Figure 1: Macro-F1 / params / latency + per-class F1 heatmap
-  confusion_matrices/<model>.png          Figure 2: har model ka confusion matrix (count + % of true class)
-  confusion_matrices/all_models.png       Figure 2: 2x2 combined
-  training_curves/<model>.png             Figure 3: train vs val loss, best epoch marked
-  training_curves/all_models.png          Figure 3: 2x2 combined
-
-Inputs:
-  experiments/test_results.json           (evaluate_baselines.py banata hai)
-  saved_models/preprocessors/class_map.json
-  experiments/training_history/<model>.json   {"train_loss": [...], "val_loss": [...], "best_epoch": int}
-     -> ye file train_baselines.py ko likhni chahiye. Na mile to Figure 3 us model ke liye skip.
-"""
 
 import json
 from pathlib import Path
