@@ -64,3 +64,6 @@ __pycache__/
 *.pyc
 CLAUDE.md
 experiments_backup/
+
+experiments/lab3_baselines_table_rerun.csv
+experiments/test_results.json
