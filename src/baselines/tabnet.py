@@ -17,7 +17,7 @@ def build_tabnet():
 
 
 if __name__ == "__main__":
-    # Chhota sa test: nakli data par 1 epoch chalao
+    # Small test: run 1 epoch on dummy data
     clf = build_tabnet()
     X = np.random.rand(200, 14).astype(np.float32)
     y = np.random.randint(0, 5, 200)

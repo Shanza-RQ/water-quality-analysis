@@ -1,76 +1,67 @@
-# AIC380 Lab Assignment 3 - Water Quality Classification
+# AIC380 Lab 3: Baseline Deep-Learning Models for Groundwater Quality Classification
 
-This project implements baseline deep learning models for 5-class water quality classification as part of AIC380 Lab Assignment 3 (Week 1 of 3-week sprint).
+Five-class drinking-water quality classification (Excellent, Good, Poor, Very Poor yet Drinkable,
+Unsuitable for Drinking) from 14 chemical measurements of CPCB India groundwater data (19,029 records).
+Four baseline deep-learning models are trained under identical conditions and benchmarked with several metrics.
 
-## Project Status
-- ✅ Phase 1: Project setup and configuration
-- ✅ Phase 2: Leakage-free data pipeline implementation
-- ⏳ Phase 3: Baseline models implementation (pending)
-- ⏳ Phase 4: Training and evaluation (pending)
+Team: Shanza Razzaq (013), Sadia Akhtar (027), Umme Romana (030), Alisha Adil (048).
 
-## Dataset
-- **Source**: `water_quality.csv` (~19,000 samples)
-- **Input**: 14 chemical parameters (pH, EC, CO3, HCO3, Cl, SO4, NO3, TH, Ca, Mg, Na, K, F, TDS)
-- **Target**: 5-class water quality classification
-  - Excellent
-  - Good
-  - Poor
-  - Very Poor yet Drinkable
-  - Unsuitable for Drinking
+| Member | Reg. No. | Owned part |
+|---|---|---|
+| Shanza Razzaq | 013 | Data pipeline, split verification, literature survey, release |
+| Sadia Akhtar | 027 | MLP and Residual MLP baselines |
+| Umme Romana | 030 | 1D-CNN and TabNet baselines, training script, saved weights |
+| Alisha Adil | 048 | Metrics, evaluation, plots, demo, gap analysis |
 
-## Project Structure
+Report: `Lab3_Technical_Report.pdf` | Literature: `literature/literature_survey.md` | Gap analysis: `literature/gap_analysis.md`
+
+## Results (held-out test set, 2,854 samples)
+
+| Model | Accuracy | Macro-F1 | ROC-AUC (OvR) | Params (M) | Latency (ms/sample) |
+|---|---|---|---|---|---|
+| MLP | 0.9888 | 0.9848 | 0.9998 | 0.0124 | 0.031 |
+| Residual MLP | 0.9685 | 0.9559 | 0.9992 | 0.0186 | 0.066 |
+| 1D-CNN | 0.9299 | 0.9165 | 0.9960 | 0.0192 | 0.063 |
+| TabNet | 0.8872 | 0.7964 | 0.9944 | 0.0223 | 0.829 |
+
+Full table: `experiments/lab3_baselines_table.csv`. Important limitation: the label is a deterministic function of the
+inputs (a linear regression on the 14 features predicts WQI with R2 = 1.0), so high accuracy mainly shows how well a model recovers that formula.
+
+## Repository layout
+
 ```
-water-quality-analysis/
-├── configs/
-│   └── config.yaml                    # Configuration (seed=42, paths, hyperparameters)
-├── src/
-│   ├── data_pipeline.py              # ✅ Leakage-free preprocessing
-│   └── baselines/                    # (pending)
-├── saved_models/
-│   └── preprocessors/                # ✅ Scaler, class weights, split indices
-├── data/
-│   ├── raw/                          # Original dataset
-│   └── processed/                    # ✅ Train/val/test splits (70/15/15)
-└── experiments/                      # (pending)
+configs/config.yaml            seed, split ratios, hyper-parameters, paths
+src/data_pipeline.py           cleaning, stratified 70/15/15 split, scaler (train only), saved artifacts
+src/metrics.py                 accuracy, macro/weighted P-R-F1, ROC-AUC, confusion matrix, latency
+src/baselines/                 mlp.py, residual_mlp.py, cnn_1d.py, tabnet.py, registry.py, loader.py,
+                               train_baselines.py, report_models/ (architectures used to reload the saved weights)
+src/evaluate_baselines.py      reloads saved weights, evaluates on the test set, writes tables and plots
+src/demo_reload.py             live-verification demo (reload scaler + all four models)
+src/build_report.py            builds the PDF report from the saved results
+saved_models/preprocessors/    scaler.pkl, class_map.json, class_weights.json, split_indices.json
+saved_models/baselines/        mlp_best.pt, residual_mlp_best.pt, cnn_1d_best.pt, tabnet_best.zip
+saved_models/weights_manifest.json   file size, parameters, framework, best epoch, SHA-256
+experiments/                   results table, per-class metrics, confusion matrices, training curves
 ```
 
-## Completed Work
+## How to reproduce
 
-### Data Pipeline (src/data_pipeline.py)
-- ✅ Data cleaning (removed 8 problematic rows: 7 duplicates + 1 negative F)
-- ✅ Stratified train/val/test split (70/15/15, seed=42)
-- ✅ Label encoding (5 classes → 0-4)
-- ✅ Class weights computation (handles imbalance)
-- ✅ Feature scaling with StandardScaler (leakage-free: fit only on train)
-- ✅ Saved preprocessing artifacts for Lab 4 reproducibility
-
-### Key Statistics
-- **Final dataset**: 19,021 samples (after cleaning)
-- **Train set**: 13,314 samples (70%)
-- **Validation set**: 2,853 samples (15%)
-- **Test set**: 2,854 samples (15%)
-- **Class distribution**: Stratified across all splits
-
-## Setup Instructions
-
-### Prerequisites
 ```bash
 pip install -r requirements.txt
+python src/data_pipeline.py                 # cleaning, split, scaler, class weights
+python -m src.baselines.train_baselines     # optional: retraining overwrites the saved weights
+python -m src.evaluate_baselines            # test-set metrics (writes a separate *_rerun.csv)
+python -m src.demo_reload                   # reload everything from disk and verify
 ```
 
-### Run Data Pipeline
-```bash
-python src/data_pipeline.py
-```
+The raw CSV `data/raw/water_quality.csv` is the CPCB groundwater dataset distributed in
+github.com/ruthuraraj-ml/deep-learning-for-groundwater-quality-assessment (used as a data source only; no code was reused).
 
-## Next Steps
-1. Implement 4 baseline models (MLP, Residual MLP, 1D-CNN, TabNet)
-2. Implement training script with early stopping
-3. Implement metrics.py for evaluation
-4. Train all models and compare performance
+## Method notes
 
-## Author
-Shanza RQ - AIC380 Lab Assignment 3 (Individual Project)
-
-## Documentation
-See `CLAUDE.md` for detailed project documentation and viva preparation notes.
+- Inputs: only the 14 chemical features; WQI and location columns are excluded.
+- Leakage control: scaler and label encoder are fitted on the training split only; split indices are saved so Lab 4 uses the same test set.
+- Training: class-weighted cross-entropy, Adam, early stopping (patience 10) on validation loss, best checkpoint saved.
+- The Residual MLP uses LayerNorm instead of BatchNorm because BatchNorm was unstable on the heavy-tailed features.
+- TabNet (pytorch-tabnet) stores its weights as a `.zip` archive rather than a `.pt` file.
+- Bathing-water suitability is out of scope (no microbial data in the dataset).

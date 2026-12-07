@@ -3,7 +3,7 @@ AIC380 Lab Assignment 3 - Data Pipeline Module
 Water Quality Classification Project
 
 Purpose: Leakage-free data preprocessing, cleaning, and splitting pipeline
-Roman Urdu mein har step ka explanation comments mein diya gaya hai
+Each step is explained in detail in the comments below.
 """
 
 import pandas as pd
@@ -24,7 +24,7 @@ def load_config(config_path: str = 'configs/config.yaml') -> dict:
     """
     Load configuration from YAML file
 
-    Roman Urdu: Config file se settings load karte hain
+    Loads all project settings from the configuration file.
     """
     with open(config_path, 'r') as f:
         config = yaml.safe_load(f)
@@ -35,7 +35,7 @@ def load_raw_data(config: dict) -> pd.DataFrame:
     """
     Load raw dataset from CSV
 
-    Roman Urdu: CSV file ko pandas DataFrame mein load karte hain
+    Reads the CSV file into a pandas DataFrame.
     """
     raw_path = config['data']['raw_path']
     print(f"\n[DATA] Loading data from: {raw_path}")
@@ -50,24 +50,24 @@ def clean_data(df: pd.DataFrame, config: dict) -> pd.DataFrame:
     """
     Clean dataset: remove duplicates and handle invalid values
 
-    Roman Urdu:
-    1. Duplicates hatate hain (same row agar do baar hai to ek rakhte hain)
-    2. Invalid values handle karte hain:
+    Steps:
+    1. Remove duplicates (if the same row appears twice, keep only one)
+    2. Handle invalid values:
        - Negative Fluoride (F < 0): physically impossible
-       - Extreme pH: 0 se 14 ke bahar physically impossible
-       - Extreme TDS: negative ya bohot zyada (> 50000)
+       - Extreme pH: outside 0 to 14 range (physically impossible)
+       - Extreme TDS: negative or very high (> 50000)
     """
     print("\n[CLEAN] Data Cleaning Started...")
     initial_rows = len(df)
 
     # Step 1: Remove duplicates
-    # Roman Urdu: Duplicates hatao - agar same row do baar hai to sirf ek rakho
+    # Remove duplicate rows - if the same row appears twice, keep only one
     df = df.drop_duplicates()
     duplicates_removed = initial_rows - len(df)
     print(f"     >> Duplicates removed: {duplicates_removed}")
 
     # Step 2: Handle invalid pH values
-    # Roman Urdu: pH 0 se 14 ke beech hona chahiye (chemistry ka rule)
+    # pH should be between 0 and 14 (chemistry rule)
     if 'pH' in df.columns:
         invalid_pH = df[(df['pH'] < config['cleaning']['pH_min']) |
                        (df['pH'] > config['cleaning']['pH_max'])]
@@ -76,7 +76,7 @@ def clean_data(df: pd.DataFrame, config: dict) -> pd.DataFrame:
         print(f"     >> Invalid pH rows removed: {len(invalid_pH)}")
 
     # Step 3: Handle negative or extreme TDS values
-    # Roman Urdu: TDS negative nahi ho sakta aur 50000 se zyada abnormal hai
+    # TDS cannot be negative and values above 50000 are abnormal
     if 'TDS' in df.columns:
         invalid_TDS = df[(df['TDS'] < config['cleaning']['TDS_min']) |
                         (df['TDS'] > config['cleaning']['TDS_max'])]
@@ -85,14 +85,14 @@ def clean_data(df: pd.DataFrame, config: dict) -> pd.DataFrame:
         print(f"     >> Invalid TDS rows removed: {len(invalid_TDS)}")
 
     # Step 4: Handle negative Fluoride values
-    # Roman Urdu: Fluoride concentration negative nahi ho sakta
+    # Fluoride concentration cannot be negative
     if 'F' in df.columns:
         invalid_F = df[df['F'] < config['cleaning']['F_min']]
         df = df[df['F'] >= config['cleaning']['F_min']]
         print(f"     >> Negative Fluoride rows removed: {len(invalid_F)}")
 
     # Step 5: Remove rows with missing values in features or target
-    # Roman Urdu: Agar kisi row mein features ya target missing hai to use hatao
+    # If any row has missing values in features or target, remove it
     features = config['data']['features']
     target = config['data']['target']
 
@@ -113,10 +113,9 @@ def select_features(df: pd.DataFrame, config: dict) -> tuple:
     Select 14 chemical features and target variable
     Exclude WQI and location columns
 
-    Roman Urdu:
-    - Sirf 14 chemical parameters select karte hain (input features)
-    - WQI aur location columns (State, District, etc.) exclude karte hain
-    - Target variable alag rakhte hain
+    - Select only 14 chemical parameters (input features)
+    - Exclude WQI and location columns (State, District, etc.)
+    - Keep target variable separate
     """
     print("\n[FEATURE] Feature Selection...")
 
@@ -124,7 +123,7 @@ def select_features(df: pd.DataFrame, config: dict) -> tuple:
     target = config['data']['target']
 
     # Check if all features exist
-    # Roman Urdu: Check karo ke saare features dataset mein hain ya nahi
+    # Verify that all required features are present in the dataset
     missing_features = [f for f in features if f not in df.columns]
     if missing_features:
         raise ValueError(f"Missing features in dataset: {missing_features}")
@@ -146,15 +145,15 @@ def stratified_split(X: pd.DataFrame, y: pd.Series, config: dict) -> tuple:
     """
     Perform stratified train/val/test split
 
-    Roman Urdu:
-    1. Data ko 70% train, 15% val, 15% test mein divide karte hain
-    2. Stratified split - har split mein har class ka proportion equal rakho
-    3. Seed = 42 (reproducibility ke liye - har baar same split milega)
+    Steps:
+    1. Divide data into 70% train, 15% val, 15% test
+    2. Stratified split - maintain equal class proportions in each split
+    3. Seed = 42 (for reproducibility - ensures same split every time)
 
-    Viva: Stratified split kyun?
-    Answer: Class imbalance hai. Stratification se har split mein har class ka
-            percentage equal rahega. Agar randomly split karein to kisi split mein
-            koi class completely missing ho sakti hai.
+    Why stratified split?
+    The dataset has class imbalance. Stratification ensures each split maintains
+    equal class percentages. Random splitting could result in some classes being
+    completely missing from certain splits.
     """
     print("\n[SPLIT] Stratified Split (70/15/15)...")
 
@@ -167,7 +166,7 @@ def stratified_split(X: pd.DataFrame, y: pd.Series, config: dict) -> tuple:
     assert abs(train_ratio + val_ratio + test_ratio - 1.0) < 1e-6, "Split ratios must sum to 1.0"
 
     # First split: 70% train, 30% temp
-    # Roman Urdu: Pehle 70% train alag karo, baaki 30% temp mein rakho
+    # First, separate 70% for training, keep remaining 30% in temp
     X_train, X_temp, y_train, y_temp = train_test_split(
         X, y,
         test_size=(1 - train_ratio),  # 0.30 (30%)
@@ -176,7 +175,7 @@ def stratified_split(X: pd.DataFrame, y: pd.Series, config: dict) -> tuple:
     )
 
     # Second split: 50-50 from temp = 15% val, 15% test
-    # Roman Urdu: Ab 30% temp ko half-half kar do = 15% val aur 15% test
+    # Now split the 30% temp in half = 15% val and 15% test
     relative_val_ratio = val_ratio / (val_ratio + test_ratio)  # 0.5
 
     X_val, X_test, y_val, y_test = train_test_split(
@@ -201,7 +200,7 @@ def stratified_split(X: pd.DataFrame, y: pd.Series, config: dict) -> tuple:
         print(f"   {class_name:30s} | Train: {train_pct:5.1f}% | Val: {val_pct:5.1f}% | Test: {test_pct:5.1f}%")
 
     # Save split indices for Lab 4 reproducibility
-    # Roman Urdu: Split indices save karo taake Lab 4 mein exact same test set use kar sakein
+    # Save split indices so Lab 4 can use the exact same test set
     split_indices = {
         'train_indices': X_train.index.tolist(),
         'val_indices': X_val.index.tolist(),
@@ -216,24 +215,23 @@ def encode_labels(y_train: pd.Series, y_val: pd.Series, y_test: pd.Series,
     """
     Encode target labels (string -> integers)
 
-    Roman Urdu:
-    - Target labels ko numbers mein convert karte hain
+    - Convert target labels to numbers
     - E.g., "Good" -> 0, "Excellent" -> 1, etc.
-    - IMPORTANT: LabelEncoder sirf training data par fit karte hain (leakage prevent)
+    - IMPORTANT: LabelEncoder is fit only on training data (prevents leakage)
 
-    Viva: Encoder sirf train par fit kyun?
-    Answer: Data leakage rokne ke liye. Agar test data ke labels bhi fit mein use karein
-            to model ko unfair advantage milega. Train par fit karo, baaki sab par transform.
+    Why fit encoder only on train?
+    To prevent data leakage. If we use test data labels during fitting, the model
+    gets an unfair advantage. Fit on train, then transform everything else.
     """
     print("\n[ENCODE] Label Encoding...")
 
     # Fit encoder on training data only
-    # Roman Urdu: LabelEncoder sirf training labels par fit karo
+    # Fit LabelEncoder only on training labels
     label_encoder = LabelEncoder()
     y_train_encoded = label_encoder.fit_transform(y_train)
 
     # Transform val and test using same encoder
-    # Roman Urdu: Same encoder se val aur test ko transform karo
+    # Transform val and test using the same fitted encoder
     y_val_encoded = label_encoder.transform(y_val)
     y_test_encoded = label_encoder.transform(y_test)
 
@@ -252,18 +250,16 @@ def compute_class_weights_sklearn(y_train_encoded: np.ndarray) -> dict:
     """
     Compute class weights for imbalanced dataset
 
-    Roman Urdu:
-    - Imbalanced dataset ke liye class weights calculate karte hain
-    - Jis class ke kam samples hain, uski weight zyada hogi
-    - Ye weights CrossEntropyLoss mein use honge
+    - Calculate class weights for imbalanced dataset
+    - Classes with fewer samples get higher weights
+    - These weights will be used in CrossEntropyLoss
 
     Formula: weight[c] = n_samples / (n_classes × n_samples_class[c])
 
-    Viva: Class weights kyun?
-    Answer: Agar kisi class ke bohot kam samples hain to model use ignore kar sakta hai
-            (kyunki mostly other classes ke examples dekhega). Class weights se minority
-            class ki errors ko zyada penalty milti hai, so model use bhi seekhne par
-            forced hota hai.
+    Why class weights?
+    If a class has very few samples, the model might ignore it (because it mostly
+    sees examples from other classes). Class weights give higher penalty to minority
+    class errors, forcing the model to learn those classes as well.
     """
     print("\n[WEIGHTS] Computing Class Weights (for imbalanced dataset)...")
 
@@ -289,28 +285,27 @@ def scale_features(X_train: pd.DataFrame, X_val: pd.DataFrame, X_test: pd.DataFr
     """
     Scale features using StandardScaler (LEAKAGE-FREE)
 
-    Roman Urdu:
-    - StandardScaler se features ko normalize karte hain (mean=0, std=1)
-    - IMPORTANT: Scaler sirf training data par fit karte hain
-    - Val aur test ko train ke statistics se transform karte hain
+    - Normalize features using StandardScaler (mean=0, std=1)
+    - IMPORTANT: Scaler is fit only on training data
+    - Val and test are transformed using training statistics
 
     Formula: scaled_value = (value - mean) / std
 
-    Viva: Scaler sirf train par fit kyun?
-    Answer: DATA LEAKAGE rokne ke liye! Agar test data ki mean/std training mein use karein
-            to model ko test data ke baare mein information mil jayegi. Ye cheating hai.
-            Real-world mein bhi naye data ka mean/std pata nahi hota - sirf training data
-            ke statistics use kar sakte hain.
+    Why fit scaler only on train?
+    To prevent DATA LEAKAGE! If we use test data's mean/std during training,
+    the model gets information about the test set. That's cheating. In the
+    real world, we don't know the mean/std of new data - we can only use
+    training data statistics.
     """
     print("\n[SCALE] Feature Scaling (StandardScaler)...")
 
     # Fit scaler on training data ONLY
-    # Roman Urdu: Scaler ko SIRF training data par fit karo
+    # Fit scaler ONLY on training data
     scaler = StandardScaler()
     X_train_scaled = scaler.fit_transform(X_train)
 
     # Transform val and test using training statistics
-    # Roman Urdu: Val aur test ko training ke mean/std se transform karo
+    # Transform val and test using training mean/std
     X_val_scaled = scaler.transform(X_val)
     X_test_scaled = scaler.transform(X_test)
 
@@ -331,10 +326,9 @@ def save_preprocessors(scaler, label_encoder, class_map, class_weights_dict,
     """
     Save all preprocessing artifacts for Lab 4 reuse
 
-    Roman Urdu:
-    - Saare preprocessing objects save karte hain
-    - Lab 4 aur Lab Terminal mein ye same objects load karke use karenge
-    - Is se guarantee hai ke same preprocessing har jagah use ho rahi hai
+    - Save all preprocessing objects
+    - Lab 4 and Lab Terminal will load and use these same objects
+    - This guarantees the same preprocessing is used everywhere
     """
     print("\n[SAVE] Saving Preprocessing Artifacts...")
 
@@ -371,9 +365,8 @@ def save_processed_splits(X_train, X_val, X_test, y_train, y_val, y_test, config
     """
     Save processed train/val/test splits to CSV
 
-    Roman Urdu:
-    - Processed data ko CSV files mein save karte hain
-    - Baad mein training ke liye directly load kar sakte hain
+    - Save processed data to CSV files
+    - Can be directly loaded later for training
     """
     print("\n[SAVE] Saving Processed Splits...")
 
@@ -408,17 +401,16 @@ def main():
     """
     Main data pipeline execution
 
-    Roman Urdu:
-    Ye main function hai jo saare steps ko order mein execute karta hai:
-    1. Config load karo
-    2. Raw data load karo
-    3. Data clean karo (duplicates, invalid values)
-    4. Features aur target select karo
-    5. Stratified split karo (70/15/15)
-    6. Labels encode karo (string -> numbers)
-    7. Class weights compute karo (imbalance ke liye)
-    8. Features scale karo (normalization)
-    9. Sab kuch save karo (preprocessors aur processed data)
+    This main function executes all steps in order:
+    1. Load config
+    2. Load raw data
+    3. Clean data (duplicates, invalid values)
+    4. Select features and target
+    5. Stratified split (70/15/15)
+    6. Encode labels (string -> numbers)
+    7. Compute class weights (for imbalance)
+    8. Scale features (normalization)
+    9. Save everything (preprocessors and processed data)
     """
     print("=" * 70)
     print("AIC380 Lab 3 - Data Pipeline Started")

@@ -13,7 +13,7 @@ import torch.nn as nn
 import yaml
 from torch.utils.data import DataLoader, TensorDataset
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from src.baselines.registry import get_model  # noqa: E402
 
@@ -31,7 +31,7 @@ def set_seed(seed):
 
 
 def load_data():
-    """Sirf train aur val load hote hain. Test set yahan use nahi hota."""
+    """Only train and val are loaded. Test set is not used here."""
     folder = ROOT / CFG["data"]["processed_path"]
     target = CFG["data"]["target"]
     data = {}
@@ -58,7 +58,7 @@ def sha256_of(path):
 
 
 def update_manifest(entry):
-    """Purani entries mitaye baghair nayi entry add karta hai."""
+    """Adds new entry without deleting old entries."""
     manifest = {}
     if MANIFEST_PATH.exists():
         manifest = json.load(open(MANIFEST_PATH))

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 import matplotlib
-matplotlib.use("Agg")  # bina screen ke bhi plot save ho
+matplotlib.use("Agg")  # saves plots without requiring a display screen
 import matplotlib.pyplot as plt
 import numpy as np
 import seaborn as sns
@@ -27,7 +27,7 @@ def load_inputs():
 
 
 def fig1_comparison(results, classes):
-    """Figure 1: teen bar charts + per-class F1 heatmap."""
+    """Figure 1: three bar charts + per-class F1 heatmap."""
     names = [DISPLAY[m] for m in MODEL_ORDER]
     f1 = [results[m]["macro_f1"] for m in MODEL_ORDER]
     params_m = [results[m]["parameter_count"] / 1e6 for m in MODEL_ORDER]
@@ -96,7 +96,7 @@ def fig2_confusion(results, classes):
 
 
 def fig3_training_curves():
-    """Figure 3: train vs val loss. History files train_baselines.py se aati hain."""
+    """Figure 3: train vs val loss. History files come from train_baselines.py."""
     hist_dir = EXP / "training_history"
     out = EXP / "training_curves"
     out.mkdir(parents=True, exist_ok=True)
@@ -108,7 +108,7 @@ def fig3_training_curves():
         if not path.exists():
             ax.set_title(f"{DISPLAY[m]} (history file missing)", fontsize=9)
             ax.axis("off")
-            print(f"[WARN] {path} nahi mila - {DISPLAY[m]} ka training curve skip")
+            print(f"[WARN] {path} not found - skipping training curve for {DISPLAY[m]}")
             continue
         h = json.load(open(path))
         epochs = np.arange(1, len(h["train_loss"]) + 1)
@@ -144,7 +144,7 @@ def main():
     fig2_confusion(results, classes)
     print(f"[SAVED] {EXP / 'confusion_matrices'}/")
     n = fig3_training_curves()
-    print(f"[SAVED] {EXP / 'training_curves'}/ ({n}/4 models ki history mili)")
+    print(f"[SAVED] {EXP / 'training_curves'}/ (found history for {n}/4 models)")
 
 
 if __name__ == "__main__":

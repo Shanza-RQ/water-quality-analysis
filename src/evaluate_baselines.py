@@ -31,8 +31,8 @@ def load_config(path: Path = ROOT / "configs" / "config.yaml") -> dict:
 
 
 def load_test_set(config: dict) -> tuple[np.ndarray, np.ndarray]:
-    """data/processed/test.csv (already scaled, train-only scaler) load karta hai
-    aur check karta hai ke split_indices.json ke test indices se size match karta hai."""
+    """Loads data/processed/test.csv (already scaled with train-only scaler)
+    and verifies that the size matches test indices from split_indices.json."""
     test_df = pd.read_csv(ROOT / config["data"]["processed_path"] / "test.csv")
     features = config["data"]["features"]
     target = config["data"]["target"]
@@ -40,8 +40,8 @@ def load_test_set(config: dict) -> tuple[np.ndarray, np.ndarray]:
     with open(ROOT / config["paths"]["preprocessors"] / "split_indices.json") as f:
         idx = json.load(f)
     assert len(test_df) == len(idx["test_indices"]), (
-        f"test.csv ({len(test_df)}) aur split_indices test ({len(idx['test_indices'])}) mein mismatch")
-    # leakage check: test indices ka train/val se koi overlap nahi
+        f"mismatch between test.csv ({len(test_df)}) and split_indices test ({len(idx['test_indices'])})")
+    # leakage check: test indices have no overlap with train/val
     test_set = set(idx["test_indices"])
     assert not test_set & set(idx["train_indices"]), "test/train overlap!"
     assert not test_set & set(idx["val_indices"]), "test/val overlap!"
@@ -52,7 +52,7 @@ def load_test_set(config: dict) -> tuple[np.ndarray, np.ndarray]:
 
 
 def load_baseline(name: str, ckpt_path: Path):
-    """Registry (Umme ka module) se model reload karo."""
+    """Reload model from the registry module."""
     from src.baselines.registry import load_model
     return load_model(name, str(ckpt_path))
 
@@ -75,9 +75,9 @@ def main():
         ckpt = baselines_dir / entry["filename"]
         print(f"\n[EVAL] {DISPLAY_NAMES[name]}  <-  {ckpt.name}")
 
-        # Integrity: checkpoint wahi hai jo manifest mein darj hai
+        # Integrity: verify checkpoint matches what's recorded in manifest
         if "sha256" in entry and entry["sha256"] not in (None, "PLACEHOLDER"):
-            assert sha256_of(ckpt) == entry["sha256"], f"{ckpt.name}: SHA-256 manifest se match nahi karta"
+            assert sha256_of(ckpt) == entry["sha256"], f"{ckpt.name}: SHA-256 does not match manifest"
 
         model = load_baseline(name, ckpt)
         predict_proba = as_predict_proba(model)

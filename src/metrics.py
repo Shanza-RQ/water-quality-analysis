@@ -20,13 +20,13 @@ N_CLASSES = 5
 # --------------------------------------------------------------------------
 def torch_predict_proba(model, device: str = "cpu"):
     """
-    PyTorch nn.Module ko predict_proba function mein wrap karta hai.
+    Wraps a PyTorch nn.Module into a predict_proba function.
 
-    Roman Urdu: Model logits deta hai (5 numbers). Softmax laga kar probabilities
-    banate hain taake ROC-AUC nikal sakein. model.eval() zaroori hai taake
-    dropout/batchnorm inference mode mein hon.
+    The model outputs logits (5 numbers). We apply softmax to convert them to
+    probabilities for ROC-AUC calculation. model.eval() is required to set
+    dropout/batchnorm layers to inference mode.
     """
-    import torch  # lazy import: torch na ho to bhi baqi module chale
+    import torch  # lazy import: allows the module to work even if torch is not installed
 
     model.eval()
     model.to(device)
@@ -55,8 +55,8 @@ def as_predict_proba(obj):
 # Model-info helpers
 # --------------------------------------------------------------------------
 def count_parameters(model) -> int | None:
-    """Trainable parameters ki tadaad (torch nn.Module). TabNet ke liye
-    model.network use hota hai. Na mile to None (manifest se lenge)."""
+    """Count of trainable parameters (torch nn.Module). For TabNet,
+    model.network is used. Returns None if not found (will be taken from manifest)."""
     net = getattr(model, "network", model)  # pytorch-tabnet: .network
     if hasattr(net, "parameters"):
         return int(sum(p.numel() for p in net.parameters() if p.requires_grad))
@@ -111,7 +111,7 @@ def evaluate_model(predict_proba, X: np.ndarray, y: np.ndarray,
 
     probs = np.asarray(predict_proba(X), dtype=np.float64)
     assert probs.shape == (len(y), n_classes), f"probs shape {probs.shape} unexpected"
-    # roc_auc_score ko rows ka sum 1 chahiye - numerical drift theek kar do
+    # roc_auc_score requires row sums of 1 - fix numerical drift
     probs = probs / probs.sum(axis=1, keepdims=True)
     y_pred = probs.argmax(axis=1)
 

@@ -25,7 +25,7 @@ def step(n, title):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sample", type=int, default=0,
-                    help="test set ka kaunsa sample (0 se shuru) demo mein use ho")
+                    help="which test set sample to use in demo (starts from 0)")
     args = ap.parse_args()
 
     with open(ROOT / "configs" / "config.yaml") as f:
@@ -51,7 +51,7 @@ def main():
     print(f"Train={len(tr)}  Val={len(va)}  Test={len(te)}  Total={len(tr | va | te)}")
     print(f"Overlap train&test={len(tr & te)}, val&test={len(va & te)}, train&val={len(tr & va)}")
     assert not (tr & te) and not (va & te) and not (tr & va), "Splits overlap!"
-    print("OK: koi overlap nahi - Lab 4 isi test set par evaluate karega.")
+    print("OK: no overlap - Lab 4 will evaluate on this same test set.")
 
     # ---- Step 3: reload checkpoints ----
     step(3, "Reload best checkpoint of each baseline")
