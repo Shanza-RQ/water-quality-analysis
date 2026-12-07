@@ -1,24 +1,58 @@
 {
+  "mlp": {
+    "display_name": "MLP",
+    "filename": "mlp_best.pt",
+    "framework": "pytorch",
+    "file_size_mb": 0.0535,
+    "parameter_count": 12421,
+    "parameter_count_millions": 0.012421,
+    "best_epoch": 81,
+    "epochs_run": 91,
+    "best_val_loss": 0.031997,
+    "best_val_accuracy": 0.987382,
+    "train_time_sec": 32.9,
+    "sha256": "aa7f76094c21c4996a9ee46de1d1c89bc11671bba33bd465bbbcc051833ea9bc"
+  },
+  "residual_mlp": {
+    "display_name": "Residual MLP",
+    "filename": "residual_mlp_best.pt",
+    "framework": "pytorch",
+    "file_size_mb": 0.0826,
+    "parameter_count": 18565,
+    "parameter_count_millions": 0.018565,
+    "best_epoch": 19,
+    "epochs_run": 29,
+    "best_val_loss": 0.062661,
+    "best_val_accuracy": 0.974413,
+    "train_time_sec": 12.7,
+    "sha256": "cf4219e8768ddd0ead723ce3847e6f79a05383b4f7fc83b4f3dad3415edfaefa"
+  },
   "cnn_1d": {
-    "model": "cnn_1d",
+    "display_name": "1D-CNN",
     "filename": "cnn_1d_best.pt",
     "framework": "pytorch",
-    "parameters": 19205,
-    "size_mb": 0.0803,
-    "best_epoch": 5,
-    "val_accuracy": 0.9106,
-    "sha256": "f2c9e46310b22dfb22b37940611ea03a1f557fb659403a8d89222b419a90886d",
-    "train_time_sec": 98.1
+    "file_size_mb": 0.0844,
+    "parameter_count": 19205,
+    "parameter_count_millions": 0.019205,
+    "best_epoch": 23,
+    "epochs_run": 33,
+    "best_val_loss": 0.165185,
+    "best_val_accuracy": 0.934805,
+    "train_time_sec": 28.6,
+    "sha256": "f3208b03150158e2f1f35e392b3197f63bce0ddab8f3299a6a4da90179b6860d"
   },
   "tabnet": {
-    "model": "tabnet",
+    "display_name": "TabNet",
     "filename": "tabnet_best.zip",
-    "framework": "pytorch-tabnet",
-    "parameters": 22268,
-    "size_mb": 0.0958,
-    "best_epoch": 5,
-    "val_accuracy": 0.9495,
-    "sha256": "3e8631b6d4c1c07f63ed2be50d5345ce6695688de5a5866d6660c2d232b85818",
-    "train_time_sec": 35.3
+    "framework": "pytorch-tabnet (PyTorch)",
+    "file_size_mb": 0.1005,
+    "parameter_count": 22268,
+    "parameter_count_millions": 0.022268,
+    "best_epoch": 6,
+    "epochs_run": 16,
+    "best_val_loss": 0.247065,
+    "best_val_accuracy": 0.880827,
+    "train_time_sec": 19.5,
+    "sha256": "99918cddc5cac3ce6843b23499aa9ce5bb40767ad582d34adbffca15c59b1cc4"
   }
 }

@@ -58,3 +58,9 @@ Thumbs.db
 /AIC380_Lab_Assignment_3_Statement.pdf
 /water_quality.csv
 deep-learning-for-groundwater-quality-assessment/
+
+.venv/
+__pycache__/
+*.pyc
+CLAUDE.md
+experiments_backup/

@@ -1,0 +1,101 @@
+model,true,predicted,count
+MLP,Excellent,Excellent,111
+MLP,Excellent,Good,3
+MLP,Excellent,Poor,0
+MLP,Excellent,Unsuitable for Drinking,0
+MLP,Excellent,Very Poor yet Drinkable,0
+MLP,Good,Excellent,1
+MLP,Good,Good,236
+MLP,Good,Poor,7
+MLP,Good,Unsuitable for Drinking,0
+MLP,Good,Very Poor yet Drinkable,0
+MLP,Poor,Excellent,0
+MLP,Poor,Good,3
+MLP,Poor,Poor,785
+MLP,Poor,Unsuitable for Drinking,0
+MLP,Poor,Very Poor yet Drinkable,10
+MLP,Unsuitable for Drinking,Excellent,0
+MLP,Unsuitable for Drinking,Good,0
+MLP,Unsuitable for Drinking,Poor,0
+MLP,Unsuitable for Drinking,Unsuitable for Drinking,990
+MLP,Unsuitable for Drinking,Very Poor yet Drinkable,1
+MLP,Very Poor yet Drinkable,Excellent,0
+MLP,Very Poor yet Drinkable,Good,0
+MLP,Very Poor yet Drinkable,Poor,3
+MLP,Very Poor yet Drinkable,Unsuitable for Drinking,4
+MLP,Very Poor yet Drinkable,Very Poor yet Drinkable,700
+Residual MLP,Excellent,Excellent,106
+Residual MLP,Excellent,Good,8
+Residual MLP,Excellent,Poor,0
+Residual MLP,Excellent,Unsuitable for Drinking,0
+Residual MLP,Excellent,Very Poor yet Drinkable,0
+Residual MLP,Good,Excellent,6
+Residual MLP,Good,Good,234
+Residual MLP,Good,Poor,4
+Residual MLP,Good,Unsuitable for Drinking,0
+Residual MLP,Good,Very Poor yet Drinkable,0
+Residual MLP,Poor,Excellent,0
+Residual MLP,Poor,Good,20
+Residual MLP,Poor,Poor,742
+Residual MLP,Poor,Unsuitable for Drinking,0
+Residual MLP,Poor,Very Poor yet Drinkable,36
+Residual MLP,Unsuitable for Drinking,Excellent,0
+Residual MLP,Unsuitable for Drinking,Good,0
+Residual MLP,Unsuitable for Drinking,Poor,0
+Residual MLP,Unsuitable for Drinking,Unsuitable for Drinking,988
+Residual MLP,Unsuitable for Drinking,Very Poor yet Drinkable,3
+Residual MLP,Very Poor yet Drinkable,Excellent,0
+Residual MLP,Very Poor yet Drinkable,Good,0
+Residual MLP,Very Poor yet Drinkable,Poor,4
+Residual MLP,Very Poor yet Drinkable,Unsuitable for Drinking,9
+Residual MLP,Very Poor yet Drinkable,Very Poor yet Drinkable,694
+1D-CNN,Excellent,Excellent,110
+1D-CNN,Excellent,Good,4
+1D-CNN,Excellent,Poor,0
+1D-CNN,Excellent,Unsuitable for Drinking,0
+1D-CNN,Excellent,Very Poor yet Drinkable,0
+1D-CNN,Good,Excellent,18
+1D-CNN,Good,Good,217
+1D-CNN,Good,Poor,9
+1D-CNN,Good,Unsuitable for Drinking,0
+1D-CNN,Good,Very Poor yet Drinkable,0
+1D-CNN,Poor,Excellent,0
+1D-CNN,Poor,Good,30
+1D-CNN,Poor,Poor,727
+1D-CNN,Poor,Unsuitable for Drinking,0
+1D-CNN,Poor,Very Poor yet Drinkable,41
+1D-CNN,Unsuitable for Drinking,Excellent,0
+1D-CNN,Unsuitable for Drinking,Good,0
+1D-CNN,Unsuitable for Drinking,Poor,0
+1D-CNN,Unsuitable for Drinking,Unsuitable for Drinking,989
+1D-CNN,Unsuitable for Drinking,Very Poor yet Drinkable,2
+1D-CNN,Very Poor yet Drinkable,Excellent,0
+1D-CNN,Very Poor yet Drinkable,Good,0
+1D-CNN,Very Poor yet Drinkable,Poor,12
+1D-CNN,Very Poor yet Drinkable,Unsuitable for Drinking,84
+1D-CNN,Very Poor yet Drinkable,Very Poor yet Drinkable,611
+TabNet,Excellent,Excellent,40
+TabNet,Excellent,Good,74
+TabNet,Excellent,Poor,0
+TabNet,Excellent,Unsuitable for Drinking,0
+TabNet,Excellent,Very Poor yet Drinkable,0
+TabNet,Good,Excellent,0
+TabNet,Good,Good,180
+TabNet,Good,Poor,64
+TabNet,Good,Unsuitable for Drinking,0
+TabNet,Good,Very Poor yet Drinkable,0
+TabNet,Poor,Excellent,0
+TabNet,Poor,Good,0
+TabNet,Poor,Poor,732
+TabNet,Poor,Unsuitable for Drinking,1
+TabNet,Poor,Very Poor yet Drinkable,65
+TabNet,Unsuitable for Drinking,Excellent,0
+TabNet,Unsuitable for Drinking,Good,0
+TabNet,Unsuitable for Drinking,Poor,0
+TabNet,Unsuitable for Drinking,Unsuitable for Drinking,874
+TabNet,Unsuitable for Drinking,Very Poor yet Drinkable,117
+TabNet,Very Poor yet Drinkable,Excellent,0
+TabNet,Very Poor yet Drinkable,Good,0
+TabNet,Very Poor yet Drinkable,Poor,1
+TabNet,Very Poor yet Drinkable,Unsuitable for Drinking,0
+TabNet,Very Poor yet Drinkable,Very Poor yet Drinkable,706

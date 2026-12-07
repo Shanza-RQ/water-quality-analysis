@@ -21,3 +21,4 @@ def get_model(name):
 if __name__ == "__main__":
     print("Available models:", list(MODELS))
     print("cnn_1d loaded:", type(get_model("cnn_1d")).__name__)
+from src.baselines.loader import load_model, LoadedModel, checkpoint_path, build_torch_model, MODEL_NAMES, DISPLAY_NAMES  # noqa: E402,F401

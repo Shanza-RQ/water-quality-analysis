@@ -103,10 +103,11 @@ def main():
     # ---- Step 5: saved metrics ----
     step(5, "Saved benchmark table (experiments/lab3_baselines_table.csv)")
     table = pd.read_csv(ROOT / config["paths"]["experiments"] / "lab3_baselines_table.csv")
-    cols = ["Model", "Accuracy", "Macro_F1", "ROC_AUC_OvR", "Parameters_M", "Inference_Latency_ms"]
+    cols = ["Model", "Accuracy", "Macro_F1", "ROC_AUC_OvR_Macro", "Parameters_M", "Latency_ms_per_sample"]
     print(table[cols].to_string(index=False))
     print("\nDEMO COMPLETE.")
 
 
 if __name__ == "__main__":
     main()
+
