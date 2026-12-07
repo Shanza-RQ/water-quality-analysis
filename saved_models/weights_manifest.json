@@ -1,0 +1,24 @@
+{
+  "cnn_1d": {
+    "model": "cnn_1d",
+    "filename": "cnn_1d_best.pt",
+    "framework": "pytorch",
+    "parameters": 19205,
+    "size_mb": 0.0803,
+    "best_epoch": 5,
+    "val_accuracy": 0.9106,
+    "sha256": "f2c9e46310b22dfb22b37940611ea03a1f557fb659403a8d89222b419a90886d",
+    "train_time_sec": 98.1
+  },
+  "tabnet": {
+    "model": "tabnet",
+    "filename": "tabnet_best.zip",
+    "framework": "pytorch-tabnet",
+    "parameters": 22268,
+    "size_mb": 0.0958,
+    "best_epoch": 5,
+    "val_accuracy": 0.9495,
+    "sha256": "3e8631b6d4c1c07f63ed2be50d5345ce6695688de5a5866d6660c2d232b85818",
+    "train_time_sec": 35.3
+  }
+}
