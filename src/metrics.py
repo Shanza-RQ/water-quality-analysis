@@ -1,18 +1,4 @@
-"""
-AIC380 Lab Assignment 3 - Module 3: Shared Multi-Metric Evaluation
-Water Quality Classification Project
 
-Purpose: Ek hi module jo saare baseline models ko same tarah evaluate kare
-         (Lab 4 mein custom model ke liye bhi yahi reuse hoga).
-
-Design: Metrics model-framework se independent hain. Har model ko ek
-        `predict_proba(X: np.ndarray) -> np.ndarray` function ki shakal mein dete hain
-        (shape: [n_samples, n_classes], rows ka sum = 1). Is tarah PyTorch nn.Module
-        aur pytorch-tabnet dono same code se evaluate ho jate hain.
-
-NO accuracy-only reporting: Accuracy + Macro/Weighted P/R/F1 + ROC-AUC (OvR)
-+ Confusion Matrix + Parameters (M) + Latency (ms/sample) + File size (MB).
-"""
 
 import hashlib
 import time
@@ -55,12 +41,7 @@ def torch_predict_proba(model, device: str = "cpu"):
 
 
 def as_predict_proba(obj):
-    """
-    Kisi bhi model object ko predict_proba function banata hai:
-      - callable(np.ndarray) -> probs        : jaisa hai waisa
-      - object with .predict_proba(np.ndarray): (pytorch-tabnet, sklearn style)
-      - torch nn.Module                       : softmax wrapper
-    """
+    
     if hasattr(obj, "predict_proba"):
         return lambda X: np.asarray(obj.predict_proba(np.asarray(X, dtype=np.float32)))
     if hasattr(obj, "forward") and hasattr(obj, "parameters"):
@@ -99,13 +80,7 @@ def sha256_of(path) -> str:
 # --------------------------------------------------------------------------
 def measure_latency_ms(predict_proba, X: np.ndarray, n_runs: int = 500,
                        n_warmup: int = 50) -> float:
-    """
-    Batch size 1, ek CPU thread, warm-up ke baad n_runs ka mean (ms/sample).
-
-    Roman Urdu: Pehle 50 baar chala kar "warm-up" karte hain (caches/lazy init ka
-    asar hatane ke liye), phir 500 baar time naap kar average lete hain.
-    Report mein yahi protocol likha hai (500 runs after 50 warm-up).
-    """
+    
     try:
         import torch
         torch.set_num_threads(1)
@@ -129,17 +104,7 @@ def measure_latency_ms(predict_proba, X: np.ndarray, n_runs: int = 500,
 def evaluate_model(predict_proba, X: np.ndarray, y: np.ndarray,
                    n_classes: int = N_CLASSES, measure_latency: bool = True,
                    latency_runs: int = 500, latency_warmup: int = 50) -> dict:
-    """
-    Held-out set par ek model ke saare metrics nikalta hai.
-
-    Returns dict (JSON-friendly): accuracy, macro_*/weighted_* P/R/F1, roc_auc_ovr,
-    per_class_{precision,recall,f1}, confusion_matrix (list of lists),
-    latency_ms (agar measure_latency=True).
-
-    Viva: Macro vs Weighted?
-      Macro = har class ka equal weight (minority class ki kharabi nazar aati hai).
-      Weighted = class ke support (samples) ke hisab se weight (majority hawi ho jati hai).
-    """
+   
     X = np.asarray(X, dtype=np.float32)
     y = np.asarray(y).astype(int)
     labels = list(range(n_classes))
