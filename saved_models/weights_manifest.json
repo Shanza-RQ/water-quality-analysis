@@ -54,5 +54,19 @@
     "best_val_accuracy": 0.880827,
     "train_time_sec": 19.5,
     "sha256": "99918cddc5cac3ce6843b23499aa9ce5bb40767ad582d34adbffca15c59b1cc4"
+  },
+  "proposed": {
+    "display_name": "Proposed OSR-MLP",
+    "filename": "proposed/best_model.pt",
+    "framework": "pytorch",
+    "file_size_mb": 0.0951,
+    "parameter_count": 23079,
+    "parameter_count_millions": 0.023079,
+    "best_epoch": 59,
+    "epochs_run": 69,
+    "best_val_loss": 0.043263,
+    "best_val_accuracy": 0.987732,
+    "train_time_sec": 35.7,
+    "sha256": "01af6c3c6b7e55baf6626ceeb14f6690645221fb9b285cae98f233b543778fa9"
   }
 }
