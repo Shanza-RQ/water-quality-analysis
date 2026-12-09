@@ -65,3 +65,16 @@ github.com/ruthuraraj-ml/deep-learning-for-groundwater-quality-assessment (used 
 - The Residual MLP uses LayerNorm instead of BatchNorm because BatchNorm was unstable on the heavy-tailed features.
 - TabNet (pytorch-tabnet) stores its weights as a `.zip` archive rather than a `.pt` file.
 - Bathing-water suitability is out of scope (no microbial data in the dataset).
+
+## Lab 4 (v2.0-lab4): proposed model, ablation, comparison, inference
+
+| Step | Command | Output |
+|---|---|---|
+| Train proposed OSR-MLP (seed 42) | `python src/train_proposed.py` | `saved_models/proposed/best_model.pt`, manifest entry `proposed` |
+| Ablation (6 variants x 5 seeds) | `python src/ablation_study.py` | `saved_models/ablations/`, `experiments/lab4_ablation_table.csv`, delta plot |
+| Master comparison + 5-case error audit | `python src/compare_models.py` | `experiments/lab4_master_comparison.csv`, confusion matrix, ROC/PR, `lab4_failure_audit.csv` |
+| Figures (architecture, SHAP) | `python src/make_figures.py` | `experiments/lab4_*.png` |
+| Standalone inference (weights + preprocessors only) | `python src/inference.py` | prediction, confidence, latency_ms, SHAP explanation |
+| Report | `python src/build_lab4_report.py` | `Lab4_Experiment_Report.pdf` |
+
+Model choices (dual-view asinh stem, SE blocks, ReZero residuals, LR scheduler) were fixed on the validation set; the test set is only read to produce the reported tables.

@@ -22,3 +22,8 @@ joblib
 
 # Utilities
 tqdm
+
+# Lab 4
+shap
+scipy
+reportlab
