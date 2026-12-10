@@ -1,0 +1,6 @@
+#,State,Well_ID,WQI,True,Predicted,Confidence,Distance_to_threshold,Lab3_MLP_right,TDS,TH,F,Root_cause
+1,Assam,W254600093103001,299.3,Very Poor,Unsuitable,1.0,0.7,no,775,485.0,1.3,"WQI 299.3 lies 0.7 from a class threshold: label flips across it, the model blurs the neighbouring classes. Also one feature is 11 std from the mean (rare input)."
+2,Bihar,(W253030084373001,196.0,Poor,Very Poor,1.0,4.0,no,336,255.0,0.95,"WQI 196.0 lies 4.0 from a class threshold: label flips across it, the model blurs the neighbouring classes."
+3,Uttar Pradesh,W252739080213001,300.9,Unsuitable,Very Poor,0.99,0.9,no,489,200.0,0.78,"WQI 300.9 lies 0.9 from a class threshold: label flips across it, the model blurs the neighbouring classes."
+4,Assam,83B4B5,101.2,Poor,Good,0.95,1.2,yes,181,160.0,0.11,"WQI 101.2 lies 1.2 from a class threshold: label flips across it, the model blurs the neighbouring classes."
+5,Madhya Pradesh,W243341075520301,204.0,Very Poor,Poor,0.9,4.0,yes,510,275.0,0.24,"WQI 204.0 lies 4.0 from a class threshold: label flips across it, the model blurs the neighbouring classes."
