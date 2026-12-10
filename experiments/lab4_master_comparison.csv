@@ -1,0 +1,6 @@
+Category,Model,Params_M,Accuracy,Macro_Precision,Macro_Recall,Macro_F1,ROC_AUC,Recall_Excellent,Recall_Good,Latency_ms
+Baseline 1,MLP,0.0124,0.9888,0.9868,0.9827,0.9848,0.9998,0.974,0.967,0.077
+Baseline 2,Residual MLP,0.0186,0.9685,0.9533,0.9595,0.9559,0.9992,0.93,0.959,0.161
+Baseline 3,1D-CNN,0.0192,0.9299,0.9104,0.9255,0.9165,0.996,0.965,0.889,0.15
+Baseline 4,TabNet,0.0223,0.8872,0.8842,0.7773,0.7965,0.9944,0.351,0.738,1.466
+Proposed (Ours),Proposed OSR-MLP,0.0231,0.987,0.9777,0.9856,0.9815,0.9997,0.991,0.975,0.13
